@@ -75,7 +75,8 @@ public class RagService {
 
         this.chatModel = OpenAiChatModel.builder()
                 .apiKey(apiKey)
-                .modelName("gpt-5-mini")
+                .modelName("gpt-6.1-terra")
+                .reasoningEffort("none")
                 .build();
 
         // PgVectorEmbeddingStore — connects to Supabase-hosted PostgreSQL.
