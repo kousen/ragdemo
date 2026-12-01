@@ -43,9 +43,18 @@ def format_docs(docs: list) -> str:
     return "\n\n".join(doc.page_content for doc in docs)
 
 
+DEFAULT_CHAT_MODEL = "gpt-6.1-terra"
+
+
+def _chat_model(model: str) -> ChatOpenAI:
+    if model == DEFAULT_CHAT_MODEL:
+        return ChatOpenAI(model=model, temperature=1, reasoning_effort="none")
+    return ChatOpenAI(model=model, temperature=1)
+
+
 def create_rag_chain(
     vector_store: VectorStore,
-    model: str = "gpt-5-mini",
+    model: str = DEFAULT_CHAT_MODEL,
     k: int = 4,
 ):
     """
@@ -72,8 +81,7 @@ def create_rag_chain(
     # Create prompt template
     prompt = ChatPromptTemplate.from_template(RAG_TEMPLATE)
 
-    # Create LLM (gpt-5 models only support temperature=1)
-    llm = ChatOpenAI(model=model, temperature=1)
+    llm = _chat_model(model)
 
     # Build the RAG chain using LCEL
     # The | operator chains components together
@@ -92,7 +100,7 @@ def create_rag_chain(
 
 def create_rag_chain_with_sources(
     vector_store: VectorStore,
-    model: str = "gpt-5-mini",
+    model: str = DEFAULT_CHAT_MODEL,
     k: int = 4,
 ):
     """
@@ -110,7 +118,7 @@ def create_rag_chain_with_sources(
         Callable that returns {"answer": str, "source_documents": list[Document]}
     """
     prompt = ChatPromptTemplate.from_template(RAG_TEMPLATE)
-    llm = ChatOpenAI(model=model, temperature=1)
+    llm = _chat_model(model)
 
     def retrieve_with_scores(question: str) -> list[Document]:
         """Retrieve documents with similarity scores attached to metadata."""

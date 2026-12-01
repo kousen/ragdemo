@@ -64,6 +64,6 @@ Drop PDF files into `src/main/resources/documents/` — they'll be loaded automa
 
 - Spring Boot 3.5.9
 - Spring AI 1.0.3
-- OpenAI (gpt-5-mini, text-embedding-3-small)
+- OpenAI (gpt-6.1-terra, text-embedding-3-small)
 
 See [build.gradle.kts](build.gradle.kts) for full dependency list.

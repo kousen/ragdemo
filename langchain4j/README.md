@@ -52,6 +52,6 @@ Drop PDF files into `src/main/resources/documents/` and restart the app.
 ## Dependencies
 
 - LangChain4j 1.10.0
-- OpenAI (gpt-5-mini, text-embedding-3-small)
+- OpenAI (gpt-6.1-terra, text-embedding-3-small)
 
 See `build.gradle.kts` for the full dependency list.

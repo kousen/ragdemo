@@ -9,11 +9,13 @@ All demos follow the same flow: **Load PDF → Chunk → Embed → Store → Ret
 | | Java (Spring AI) | Java (LangChain4j) | Python |
 |---|---|---|---|
 | **Framework** | Spring AI 1.0.3 | LangChain4j 1.10.0 | LangChain |
-| **LLM** | OpenAI (gpt-5-mini) | OpenAI (gpt-5-mini) | OpenAI (gpt-5-mini) |
+| **LLM** | OpenAI (gpt-6.1-terra) | OpenAI (gpt-6.1-terra) | OpenAI (gpt-6.1-terra) |
 | **Embeddings** | text-embedding-3-small | text-embedding-3-small | text-embedding-3-small |
 | **Vector Store** | SimpleVectorStore (in-memory) | InMemoryEmbeddingStore | InMemoryVectorStore |
 | **PDF Parser** | PagePdfDocumentReader | Apache Tika | PyPDFLoader |
 | **IDE** | IntelliJ IDEA | IntelliJ IDEA | PyCharm / VS Code |
+
+The chat demo uses GPT-6.1 Terra with reasoning effort set to `none`. The embedding model stays `text-embedding-3-small`.
 
 ## Prerequisites
 

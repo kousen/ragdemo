@@ -69,6 +69,6 @@ pytest
 
 - langchain / langchain-openai
 - pypdf
-- OpenAI (gpt-5-mini, text-embedding-3-small)
+- OpenAI (gpt-6.1-terra, text-embedding-3-small)
 
 See [requirements.txt](requirements.txt) or [pyproject.toml](pyproject.toml) for full dependency list.
